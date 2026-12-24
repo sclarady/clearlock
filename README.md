@@ -1,4 +1,4 @@
-# ClearLock 1.6
+# ClearLock 1.7
 
 **Lock your input. Not your view.**
 
@@ -12,10 +12,10 @@ ClearLock temporarily grabs supported local keyboard, mouse and touchscreen devi
 From the directory containing the package:
 
 ```sh
-sudo apt install ./clearlock_1.6-1_all.deb
+sudo apt install ./clearlock_1.7-1_all.deb
 ```
 
-Requires Python 3, python3-evdev, sudo, Konsole (PIN setup), xdg-user-dirs, PyQt (shortcut window) and a physical numeric keypad. APT installs dependencies. Existing PINs are retained. Members of the sudo group can activate the fixed root-owned script without a password.
+Requires Python 3, python3-evdev, sudo, Konsole (PIN setup), xdg-user-dirs, PyQt (shortcut window) and a physical numeric keypad. APT installs dependencies. A new install stops with a warning if no number pad is found; plug one in and try again. Some laptop keyboards report a number pad they do not have, and those cannot be caught. Existing PINs are retained. Members of the sudo group can activate the fixed root-owned script without a password.
 
 ## Set up and use
 
@@ -47,6 +47,10 @@ While ClearLock is locked, it keeps the screen on: the screensaver, the system l
 
 This works on KDE Plasma, Cinnamon, GNOME, XFCE and MATE. Because the system lock screen does not start while ClearLock is locked, anyone nearby can see the screen for as long as it stays locked.
 
+## New versions
+
+At most once a day, after you unlock, ClearLock asks GitHub for the number of the newest release. If there is a newer one, it shows a notice with a **Download** button. It never downloads or installs anything by itself, and it sends nothing about you beyond what any visit to a website does. To check right away, or to turn this off, open **ClearLock Settings**.
+
 ## Troubleshooting
 
 If the desktop shortcut is absent, log out and back in, or run `clearlock-desktop-icon` as your regular user. Existing shortcuts are not overwritten. KDE autostart recreates a missing shortcut; disable ClearLock Desktop Shortcut Setup in Autostart to prevent this. If an old manually installed shortcut uses another command or icon, update it manually. If activation fails, run `clearlock` in a terminal to see errors. Use the safety timeout when testing new hardware. Do not rely on the utility if any input device remains active.
@@ -65,7 +69,7 @@ This is not a secure session locker. Screen contents remain visible; remote inpu
 
 ## Build from source
 
-On Debian/Ubuntu with `dpkg-deb` installed, run `./build.sh`. The complete package source tree is in `package/`. The build uses no network. The bundled quick-start PDF is the original 1.3 guide; use the 1.6 install command above and these security notes in preference to the older guide.
+On Debian/Ubuntu with `dpkg-deb` installed, run `./build.sh`. The complete package source tree is in `package/`. The build uses no network. The bundled quick-start PDF is the original 1.3 guide; use the 1.7 install command above and these security notes in preference to the older guide.
 
 ## License and support
 
