@@ -31,6 +31,7 @@ h1{font-size:clamp(2.6rem,5vw,4.1rem)}
 .button{display:inline-block;background:#fff;color:var(--navy);font-weight:700;font-size:1.1rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:12px}
 .button:hover{background:var(--glow)}
 .fine{margin-top:1rem;font-size:.98rem;color:#c4dcf7;max-width:30em}
+.fine a{color:#fff}
 
 /* demo: keypad overlaps the monitor the way the padlock does in the logo */
 .demo{position:relative;padding-bottom:1rem}
