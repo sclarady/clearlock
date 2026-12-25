@@ -13,5 +13,5 @@ window.SITE = {
   packageFile: "clearlock_1.7-1_all.deb",  // must match the file on your GitHub release
 
   contactEmail: "",                        // leave empty to hide it
-  donateLink: ""                           // leave empty to hide it
+  donateLink: "https://ko-fi.com/sclarady"  // leave empty to hide it
 };

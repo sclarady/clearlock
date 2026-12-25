@@ -73,4 +73,4 @@ On Debian/Ubuntu with `dpkg-deb` installed, run `./build.sh`. The complete packa
 
 ## License and support
 
-Copyright (C) 2026 Shawn Clarady. Software licensed under GPL-3.0-only; see LICENSE. No warranty. Optional donations are welcome; no payment is required. A donation URL and public repository have not yet been configured. Branding and documentation are included for this release; third-party rights and asset licensing should be reviewed before public publication.
+Copyright (C) 2026 Shawn Clarady. Software licensed under GPL-3.0-only; see LICENSE. No warranty. If this app helped you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/sclarady). Donations are optional; no payment is required. Branding and documentation are included for this release; third-party rights and asset licensing should be reviewed before public publication.
