@@ -13,7 +13,8 @@
     var base = "https://github.com/" + user + "/" + repo;
     var links = {
       repo: base, issues: base + "/issues", releases: base + "/releases",
-      download: base + "/releases/latest/download/" + encodeURIComponent(S.packageFile || "")
+      download: base + "/releases/latest/download/" + encodeURIComponent(S.packageFile || ""),
+      downloadWindows: base + "/releases/download/" + encodeURIComponent(S.windowsTag || "") + "/" + encodeURIComponent(S.windowsFile || "")
     };
     all("[data-link]", function (a) { a.href = links[a.dataset.link]; });
   } else {
@@ -26,6 +27,20 @@
     $("email-wrap").hidden = false;
   }
   if (S.donateLink) { $("donate").href = S.donateLink; $("donate").hidden = false; }
+
+  // ---- Linux or Windows install steps (without scripts, both show) ----
+  function showSteps(os) {
+    $("steps-linux").hidden = os !== "linux";
+    $("steps-windows").hidden = os !== "windows";
+    all("#tabs button", function (b) { b.setAttribute("aria-pressed", String(b.dataset.os === os)); });
+  }
+  all(".os-name", function (h) { h.hidden = true; });
+  $("tabs").hidden = false;
+  all("#tabs button", function (b) { b.addEventListener("click", function () { showSteps(b.dataset.os); }); });
+  all(".downloads [data-link]", function (a) {
+    a.addEventListener("click", function () { showSteps(a.dataset.link === "downloadWindows" ? "windows" : "linux"); });
+  });
+  showSteps(/Windows/.test(navigator.userAgent) ? "windows" : "linux");
 
   // ---- Copy buttons ----
   all(".copy-btn", function (b) {

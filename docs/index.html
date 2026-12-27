@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClearLock: lock your input, not your view</title>
-<meta name="description" content="ClearLock turns off your keyboard, mouse and touchscreen while your Linux desktop stays visible. Unlock with a four-digit keypad PIN.">
+<meta name="description" content="ClearLock turns off your keyboard, mouse and touchscreen while your Linux or Windows desktop stays visible. Unlock with a four-digit keypad PIN.">
 <meta property="og:title" content="ClearLock: lock your input, not your view">
-<meta property="og:description" content="Turn off your keyboard, mouse and touchscreen while your Linux desktop stays visible.">
+<meta property="og:description" content="Turn off your keyboard, mouse and touchscreen while your Linux or Windows desktop stays visible.">
 <meta name="theme-color" content="#0a3f8f">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
@@ -29,9 +29,12 @@
   <main id="main" class="wrap hero-grid">
     <div class="pitch">
       <h1>Lock your input. Not your view.</h1>
-      <p class="lead">ClearLock turns off your keyboard, mouse and touchscreen while everything on your Linux desktop stays visible and keeps running.</p>
-      <a class="button" data-link="download" href="#install">Download ClearLock <span data-text="version">1.7</span></a>
-      <p class="fine">.deb package for debian based linux distros (Wayland and x11). <b style="font-size: 24px;">You need a keyboard with a number pad.</b></p>
+      <p class="lead">ClearLock turns off your keyboard, mouse and touchscreen while everything on your Linux or Windows desktop stays visible and keeps running.</p>
+      <div class="downloads">
+        <a class="button" data-link="download" href="#install">Download for Linux</a>
+        <a class="button" data-link="downloadWindows" href="#install">Download for Windows</a>
+      </div>
+      <p class="fine">Linux: ClearLock <span data-text="version">1.7</span>, a .deb package for Debian-based distros (Wayland and X11). Windows: ClearLock <span data-text="windowsVersion">1.7</span> for 64-bit Windows 10 and 11. <b style="font-size: 24px;">You need a keyboard with a number pad.</b></p>
       <p class="fine" style="font-size:26px;line-height:1.35;font-weight:800;text-wrap:balance">Free to use. If it helps you, you can <a href="https://ko-fi.com/sclarady">buy me a coffee</a>.</p>
     </div>
 
@@ -76,7 +79,11 @@
 <section class="install" id="install">
   <div class="wrap">
     <h2>Install ClearLock</h2>
-    <ol>
+    <div class="tabs" id="tabs" hidden>
+      <button type="button" data-os="linux" aria-pressed="true">Linux</button><button type="button" data-os="windows" aria-pressed="false">Windows</button>
+    </div>
+    <h3 class="os-name">Linux</h3>
+    <ol id="steps-linux">
       <li>
         <h3>Download and open the package</h3>
         <p><a data-link="download" href="#install">Download the .deb file</a>, double-click it to open it in Discover, and choose Install.</p>
@@ -101,19 +108,43 @@
         <p>After the test, ClearLock has no time limit. It stays locked until the PIN is entered.</p>
       </li>
     </ol>
+    <h3 class="os-name">Windows</h3>
+    <ol id="steps-windows">
+      <li>
+        <h3>Download and run the installer</h3>
+        <p><a data-link="downloadWindows" href="#install">Download the Windows installer</a> and open it. You don’t need to be an administrator.</p>
+        <p>The installer isn’t signed, so Windows may say it protected your PC. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      </li>
+      <li>
+        <h3>Choose your PIN</h3>
+        <p>Leave <strong>Choose my PIN now</strong> ticked and click Finish. Type a four-digit PIN twice on the number pad, pressing the number pad’s Enter key each time.</p>
+        <p>ClearLock then offers a keyboard shortcut: <strong>Ctrl + Alt + L</strong>. You can accept it, choose another or skip it.</p>
+      </li>
+      <li>
+        <h3>Do a 60-second test</h3>
+        <p>Save your work, then choose <strong>Try it for 60 seconds</strong>. It unlocks by itself after 60 seconds, even if the PIN doesn’t work on your keyboard.</p>
+      </li>
+      <li>
+        <h3>Lock and unlock</h3>
+        <p>To lock, open ClearLock from the desktop, press the shortcut, or use the icon near the clock.</p>
+        <p>To unlock, type your PIN on the number pad and press the number pad’s Enter key. The decimal key removes the last digit.</p>
+        <p>After the test, ClearLock has no time limit. It stays locked until the PIN is entered.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="wrap limits" id="limits">
   <div>
     <h2>It stops accidents, not intruders</h2>
-    <p>ClearLock is not a security lock. When you need to protect your computer from someone, use the Linux distribution normal screen lock.</p>
+    <p>ClearLock is not a security lock. When you need to protect your computer from someone, use your computer’s normal screen lock.</p>
   </div>
   <ul>
-    <li>Anyone nearby can still see your screen, and the system lock screen is paused while ClearLock is locked.</li>
+    <li>Anyone nearby can still see your screen, and ClearLock keeps the screen on while it is locked.</li>
     <li>Remote access, or a device plugged in after locking, may still work.</li>
     <li>A four-digit PIN can be guessed, and wrong tries are not limited.</li>
     <li>If the number pad is unplugged while locked, you may not be able to unlock normally.</li>
+    <li>On Windows, Ctrl + Alt + Del and Windows key + L still work. No program can block them.</li>
     <li>It has not had an independent security audit.</li>
   </ul>
 </section>
@@ -122,22 +153,30 @@
   <h2>Help</h2>
   <div>
     <details><summary>Will it work on my computer?</summary>
-      <p>ClearLock works on Wayland and x11, and version 1.3 was tested on Kubuntu and Mint. Other desktops and Linux versions may work but are untested. It will not lock if it can’t find a number pad Enter key.</p></details>
-    <details><summary>Nothing happens when I click the icon</summary>
+      <p><strong>Linux:</strong> it works on Wayland and X11, and version 1.3 was tested on Kubuntu and Mint. Other desktops and Linux versions may work but are untested. It will not lock if it can’t find a number pad Enter key.</p>
+      <p><strong>Windows:</strong> you need 64-bit Windows 10 or 11. You set the PIN on the number pad, so you find out right away if yours works.</p></details>
+    <details><summary>I can’t unlock it on Windows</summary>
+      <p>Use the number pad, not the numbers above the letters, and press the number pad’s Enter key. If that doesn’t work, press <strong>Ctrl + Alt + Del</strong> and sign out or restart. You may lose unsaved work.</p></details>
+    <details><summary>Nothing happens when I click the icon (Linux)</summary>
       <p>Make sure you have set a PIN with ClearLock PIN Setup. If it still won’t lock, open a terminal and run <code>clearlock</code> to see the reason.</p></details>
-    <details><summary>There is no icon on my desktop</summary>
+    <details><summary>There is no icon on my desktop (Linux)</summary>
       <p>Log out and back in, or run <code>clearlock-desktop-icon</code> in a terminal. You can also start ClearLock from the application menu.</p></details>
     <details><summary>How do I change the keyboard shortcut?</summary>
-      <p>Open <strong>ClearLock Settings</strong> from the application menu to choose, change or remove it. The suggested shortcut is Super (Windows key) + Shift + L. It can be set up for you on KDE Plasma, Cinnamon, GNOME and XFCE; on other desktops ClearLock shows you how to add it.</p></details>
+      <p>Open <strong>ClearLock Settings</strong> from the application menu, or the Start menu on Windows, to choose, change or remove it.</p>
+      <p>On Windows, ClearLock suggests Ctrl + Alt + L. The shortcut works while ClearLock is running, so it also starts with Windows.</p>
+      <p>On Linux, it suggests Super (Windows key) + Shift + L. It can be set up for you on KDE Plasma, Cinnamon, GNOME and XFCE; on other desktops ClearLock shows you how to add it.</p></details>
     <details><summary>Will the screensaver or lock screen cover my screen?</summary>
-      <p>No. While ClearLock is locked, it pauses the screensaver, the system lock screen and monitor power saving, so your screen stays visible. They come back as soon as you unlock. To turn this off, open <strong>ClearLock Settings</strong> and untick <strong>Keep the screen on while ClearLock is locked</strong>.</p></details>
-    <details><summary>The install stopped and says I need a number pad</summary>
+      <p>Normally not. While ClearLock is locked, it pauses the screensaver, the automatic lock screen and monitor power saving, so your screen stays visible. They come back as soon as you unlock. To turn this off, open <strong>ClearLock Settings</strong> and untick <strong>Keep the screen on while ClearLock is locked</strong>.</p></details>
+    <details><summary>The install stopped and says I need a number pad (Linux)</summary>
       <p>ClearLock only unlocks from a number pad, so it does not install without one. Plug in a keyboard with a number pad and try again.</p></details>
     <details><summary>How do I get new versions?</summary>
       <p>At most once a day, after you unlock, ClearLock asks GitHub if there is a newer version and shows a notice if there is. Download it and install it over the old one. Nothing is installed by itself, and nothing about you is added to the request. To turn this off, open <strong>ClearLock Settings</strong> and untick <strong>Tell me when a new version is available</strong>.</p></details>
     <details><summary>How do I change my PIN?</summary>
-      <p>Open ClearLock PIN Setup again and choose a new one. The PIN is shared by everyone who uses the computer.</p></details>
+      <p><strong>Linux:</strong> open ClearLock PIN Setup again and choose a new one. The PIN is shared by everyone who uses the computer.</p>
+      <p><strong>Windows:</strong> open ClearLock Settings and choose <strong>Change PIN</strong>. Each Windows user has their own PIN.</p></details>
     <details><summary>How do I remove ClearLock?</summary>
+      <p><strong>Windows:</strong> open Windows Settings, then Apps, and uninstall ClearLock. This also removes your PIN and settings.</p>
+      <p><strong>Linux:</strong> run this in a terminal:</p>
       <div class="cmd"><code>sudo apt remove clearlock</code><button type="button" class="copy-btn">Copy</button></div>
       <p>If you use the keyboard shortcut, remove it first with ClearLock Settings. Your saved PIN and desktop icon stay behind. You can delete the icon yourself; the PIN is in <code>/etc/neon-input-lock/pin.json</code>.</p></details>
     <p class="report">Found a problem? <a data-link="issues" href="https://github.com">Report it on GitHub</a><span id="email-wrap" hidden> or email <a id="email"></a></span>.</p>

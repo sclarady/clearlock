@@ -30,6 +30,7 @@ h1{font-size:clamp(2.6rem,5vw,4.1rem)}
 .lead{font-size:1.2rem;margin:1.4rem 0 1.9rem;color:#dcebfd;max-width:34em}
 .button{display:inline-block;background:#fff;color:var(--navy);font-weight:700;font-size:1.1rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:12px}
 .button:hover{background:var(--glow)}
+.downloads{display:flex;flex-wrap:wrap;gap:.8rem}
 .fine{margin-top:1rem;font-size:.98rem;color:#c4dcf7;max-width:30em}
 .fine a{color:#fff}
 
@@ -77,6 +78,11 @@ dt{font-weight:700;font-size:1.2rem;margin-bottom:.35rem}
 
 /* install */
 .install{background:var(--ice);padding-block:5.5rem}
+.tabs{display:inline-flex;margin-top:1.8rem;border-radius:12px;padding:5px;gap:5px;background:#cfe0f3}
+.tabs button{font:700 1.1rem Figtree,sans-serif;color:var(--navy);background:none;border:0;border-radius:8px;padding:.55rem 1.6rem;cursor:pointer}
+.tabs button:hover{background:#e2edf8}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:var(--navy);color:#fff}
+.os-name{margin-top:2.5rem;font-size:1.6rem}
 .install ol{list-style:none;padding:0;margin-top:2.5rem;counter-reset:s;display:grid;gap:2.4rem}
 .install li{counter-increment:s;display:grid;grid-template-columns:3.4rem minmax(0,44rem);column-gap:1.5rem}
 .install li>*{grid-column:2;margin-top:.5rem}
