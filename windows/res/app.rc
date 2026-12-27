@@ -1,0 +1,29 @@
+#include <windows.h>
+1 ICON "clearlock.ico"
+2 RCDATA "logo.png"
+1 RT_MANIFEST "app.manifest"
+1 VERSIONINFO
+FILEVERSION 1,7,0,0
+PRODUCTVERSION 1,7,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Shawn Clarady"
+      VALUE "FileDescription", "ClearLock"
+      VALUE "FileVersion", "1.7"
+      VALUE "InternalName", "ClearLock"
+      VALUE "LegalCopyright", "Copyright (C) 2026 Shawn Clarady. GPL-3.0-only."
+      VALUE "OriginalFilename", "ClearLock.exe"
+      VALUE "ProductName", "ClearLock"
+      VALUE "ProductVersion", "1.7"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

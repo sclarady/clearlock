@@ -5,6 +5,11 @@
 ![ClearLock](branding/ClearLock_Logo.png)
 <h1>You Must Have A Number Keypad. The Numbers at the top of the keyboard WILL NOT WORK.</h1>
 
+**ClearLock runs on Linux and on Windows.** Download either one from the [Releases page](https://github.com/sclarady/clearlock/releases):
+
+- **Linux:** the `.deb` package. The rest of this page is about the Linux version.
+- **Windows 10 and 11 (64-bit):** `ClearLock-Setup-1.7.exe`. See the [Windows guide](windows/README.md). Its source code is in the [windows](windows) folder.
+
 ClearLock temporarily grabs supported local keyboard, mouse and touchscreen devices while keeping your desktop visible. Unlock with a four-digit numeric keypad PIN and keypad Enter. Developed for KDE Plasma on Wayland; version 1.3 was tested on Kubuntu. Other desktops and distributions are not certified.
 
 ## Install or upgrade
