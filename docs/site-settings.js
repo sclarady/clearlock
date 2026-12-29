@@ -9,8 +9,8 @@ window.SITE = {
   githubUser: "",                          // example: "your-github-name"
   githubRepo: "",                          // example: "clearlock"
 
-  version: "1.7",
-  packageFile: "clearlock_1.7-1_all.deb",  // must match the file on your GitHub release
+  version: "1.8",
+  packageFile: "clearlock_1.8-1_all.deb",  // must match the file on your GitHub release
 
   // Windows version. It has its own GitHub release, NOT marked as the latest,
   // so that the Linux download keeps working.
